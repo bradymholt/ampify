@@ -22,10 +22,8 @@
   ],
   "license": "MIT",
   "scripts": {
-    "coverage": "node_modules/.bin/jest --coverage",
-    "lint": "node_modules/.bin/eslint ./*.js test",
-    "test": "node_modules/.bin/jest",
-    "test:watch": "node_modules/.bin/jest --watchAll"
+    "test": "jest",
+    "test:watch": "jest --watchAll"
   },
   "repository": {
     "type": "git",
@@ -36,17 +34,11 @@
   },
   "homepage": "https://github.com/bradymholt/ampify#readme",
   "dependencies": {
-    "axios": "^0.21.2",
-    "cheerio": "^1.0.0-rc.3",
-    "image-size": "^0.7.3"
+    "axios": "^0.27.2",
+    "cheerio": "^1.0.0-rc.11",
+    "image-size": "^1.0.1"
   },
-  "devDependencies": {
-    "eslint": "^5.16.0",
-    "eslint-config-airbnb-base": "^13.1.0",
-    "eslint-plugin-import": "^2.16.0",
-    "jest": "^24.7.1"
-  },
-  "engines": {
-    "node": ">=8.0.0"
+  "devDependencies": {    
+    "jest": "^28.1.1"
   }
 }
