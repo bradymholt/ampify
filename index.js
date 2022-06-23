@@ -10,11 +10,9 @@ module.exports = async (html, options) => {
     round: options.round || true,
     normalizeWhitespace: options.normalizeWhitespace || false,
     xmlMode: options.xmlMode || false,
-    decodeEntities: options.decodeEntities || false
+    decodeEntities: options.decodeEntities || false,
   };
-  const round = cheerioOptions.round
-    ? numb => Math.round(numb / 5) * 5
-    : numb => numb;
+  const round = cheerioOptions.round ? (numb) => Math.round(numb / 5) * 5 : (numb) => numb;
 
   // Load html
   const $ = cheerio.load(html, cheerioOptions);
@@ -26,9 +24,7 @@ module.exports = async (html, options) => {
   /* AMP Boilerplate */
 
   // add amp atrribute on root <html/>
-  $("html")
-    .first()
-    .attr("amp", "");
+  $("html").first().attr("amp", "");
 
   // set charset to utf-8
   headElement.find("meta[charset]").remove();
@@ -36,9 +32,7 @@ module.exports = async (html, options) => {
 
   // Add meta viewport
   headElement.find("meta[name='viewport']").remove();
-  headElement.append(
-    '<meta name="viewport" content="width=device-width,minimum-scale=1,initial-scale=1">'
-  );
+  headElement.append('<meta name="viewport" content="width=device-width,minimum-scale=1,initial-scale=1">');
 
   // AMP boilerplate styles
   headElement.find("style[amp-boilerplate]").remove();
@@ -47,10 +41,7 @@ module.exports = async (html, options) => {
   );
 
   // AMP script
-  if (
-    headElement.find("script[src='https://cdn.ampproject.org/v0.js']")
-      .length === 0
-  ) {
+  if (headElement.find("script[src='https://cdn.ampproject.org/v0.js']").length === 0) {
     scripts += "<script async src='https://cdn.ampproject.org/v0.js'></script>";
   }
 
@@ -84,7 +75,7 @@ module.exports = async (html, options) => {
       externalSrcContent[src] = true;
       const imageUrl = element.attribs.src;
       promises.push(
-        axios.get(imageUrl, { responseType: "arraybuffer" }).then(response => {
+        axios.get(imageUrl, { responseType: "arraybuffer" }).then((response) => {
           externalSrcContent[src] = response;
         })
       );
@@ -111,7 +102,7 @@ module.exports = async (html, options) => {
         }
         externalSrcContent[src] = true;
         promises.push(
-          axios.get(cssSrc).then(response => {
+          axios.get(cssSrc).then((response) => {
             externalSrcContent[src] = response;
           })
         );
@@ -139,7 +130,7 @@ module.exports = async (html, options) => {
         const size = sizeOf(imagePath);
         $(element).attr({
           width: round(size.width),
-          height: round(size.height)
+          height: round(size.height),
         });
       }
     } else if (src.indexOf("//") !== -1) {
@@ -150,7 +141,7 @@ module.exports = async (html, options) => {
       const size = sizeOf(Buffer.from(response.data, "binary"));
       $(element).attr({
         width: round(size.width),
-        height: round(size.height)
+        height: round(size.height),
       });
     }
   });
@@ -235,18 +226,23 @@ module.exports = async (html, options) => {
   });
 
   if (addYouTubeScript) {
-    scripts +=
-      "<script async custom-element='amp-youtube' src='https://cdn.ampproject.org/v0/amp-youtube-0.1.js'>";
+    scripts += "<script async custom-element='amp-youtube' src='https://cdn.ampproject.org/v0/amp-youtube-0.1.js'>";
   }
   if (addIFrameScript) {
     scripts +=
       "<script async custom-element='amp-iframe' src='https://cdn.ampproject.org/v0/amp-iframe-0.1.js'></script>";
   }
 
+  // Remove <canvas/> elements
+  $("canvas").each((index, element) => {
+    const el = $(element);
+    el.remove();
+  });
+
   // Convert other tags to AMP tags
   let addVideoScript = false;
   const includeTags = {
-    amp: ["img", "video"]
+    amp: ["img", "video"],
   };
   $(includeTags.amp.join(",")).each((index, element) => {
     if (element.name == "video") {
@@ -254,7 +250,7 @@ module.exports = async (html, options) => {
     }
 
     const ampElement = Object.assign(element, {
-      name: `amp-${element.name}`
+      name: `amp-${element.name}`,
     });
     $(element).html($(ampElement).html());
   });
