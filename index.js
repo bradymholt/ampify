@@ -2,7 +2,7 @@ const fs = require("fs");
 const url = require("url");
 const axios = require("axios");
 const cheerio = require("cheerio");
-const sizeOf = require("image-size");
+const { imageSize: sizeOf } = require("image-size");
 
 module.exports = async (html, options) => {
   const cheerioOptions = options || {
@@ -127,7 +127,7 @@ module.exports = async (html, options) => {
         imagePath = imagePath.split("#")[0];
       }
       if (fs.existsSync(imagePath)) {
-        const size = sizeOf(imagePath);
+        const size = sizeOf(fs.readFileSync(imagePath));
         $(element).attr({
           width: round(size.width),
           height: round(size.height),
